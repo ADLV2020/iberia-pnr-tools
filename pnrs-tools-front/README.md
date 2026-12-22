@@ -1,75 +1,110 @@
-# React + TypeScript + Vite
+# PNRs-Tools Frontend ✈️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz web en React 19 para gestionar PNRs de Iberia: generación automática NDC, registro manual, ABM, importación CSV e inyección de disrupciones.
 
-Currently, two official plugins are available:
+## 🧱 Stack Tecnológico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Capa | Tecnología |
+|---|---|
+| Framework | React 19 |
+| Lenguaje | TypeScript 6 |
+| Build Tool | Vite 8 |
+| Bundler | Rolldown |
+| Compilador | Babel + React Compiler |
+| Linting | ESLint 10 + typescript-eslint |
 
-## React Compiler
+## 📁 Estructura del Proyecto
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── common/        # Componentes reutilizables
+│   │   ├── ConfirmModal.tsx
+│   │   ├── ConsoleLog.tsx
+│   │   ├── FlightTypeSelector.tsx
+│   │   ├── Modal.tsx
+│   │   ├── NavBar.tsx
+│   │   ├── RecordSelector.tsx
+│   │   ├── SegmentForm.tsx
+│   │   ├── Toast.tsx
+│   │   └── VpnStatusBadge.tsx
+│   └── views/         # Vistas principales
+│       ├── HomeView.tsx
+│       ├── GeneratorView.tsx
+│       ├── RegistroView.tsx
+│       ├── AbmView.tsx
+│       ├── DisruptionsView.tsx
+│       └── ImportView.tsx
+├── hooks/             # Custom hooks
+│   ├── useApi.ts
+│   ├── useSegments.ts
+│   ├── useToast.ts
+│   └── useVpnStatus.ts
+├── services/
+│   └── api.ts         # Cliente HTTP centralizado
+├── types/
+│   └── index.ts
+├── utils/
+│   ├── dateUtils.ts
+│   └── formatters.ts
+├── App.tsx            # Router manual + estado global
+├── main.tsx
+└── index.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🧭 Vistas / Módulos
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Vista | Ruta interna | Funcionalidad |
+|---|---|---|
+| 🏠 Home | `home` | Dashboard con accesos rápidos |
+| ✨ Generar | `generarV2` | Generación NDC One-Way / Round-Trip con streaming SSE |
+| 📋 Registrar | `registro` | Ingreso manual de PNRs con validaciones |
+| 📂 Importar | `importar` | Carga masiva desde CSV con mapeo de columnas |
+| ⚙️ Administrar | `abm` | ABM de PNRs con control de estados |
+| ⚡ Disrupción | `disrupciones` | Inyección SOAP (UN/UNTK/FLCH) + Mocks INT/PRE |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🔄 Tipos de Vuelo Soportados
+
+- `one-way` — Solo ida
+- `round-trip` — Ida y vuelta
+- `connecting-one-way` — Ida con conexión
+- `connecting-round-trip` — Ida y vuelta con conexiones
+
+## 🎨 Características de UI
+
+- **Glassmorphism** con `backdrop-filter` y transparencias.
+- **Terminal de logs** en tiempo real (consola estilo hacker).
+- **Badges de estado VPN** con semáforo visual.
+- **Toasts** no bloqueantes.
+- **Modales de confirmación** para acciones destructivas.
+- **SSE streaming** para generación de PNRs con logs en vivo.
+
+## 🚀 Instalación y Ejecución
+
+```bash
+npm install
+npm run dev        # Vite dev server en 0.0.0.0:5173
+npm run build      # Build de producción
+npm run preview    # Preview del build
+npm run lint       # ESLint
 ```
+
+## 🔗 Configuración de Proxy
+
+Vite redirige automáticamente `/api/*` al backend:
+
+```ts
+// vite.config.ts
+proxy: {
+  '/api': {
+    target: 'http://localhost:3000',
+    changeOrigin: true,
+  }
+}
+```
+
+## ⚠️ Consideraciones
+
+- Requiere el backend corriendo en `localhost:3000`.
+- Operaciones de disrupción requieren **VPN activa** hacia infraestructura Iberia.
+- React Compiler está habilitado vía Babel para optimización automática de re-renders..
