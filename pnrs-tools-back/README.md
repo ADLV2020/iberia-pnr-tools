@@ -1,3 +1,4 @@
+
 # PNRs-Tools Backend 🚀
 
 Backend Node.js/Express que centraliza la automatización de reservas NDC de Iberia, la gestión de PNRs en SQLite y la inyección de disrupciones SOAP al sistema **Reaccom Admin**.
@@ -124,3 +125,4 @@ npm start          # Producción
 - **Repository Pattern** implícito en `database.ts`.
 - **Orquestador de flujo NDC** con pasos encadenados y logs por etapa.
 - **Migraciones defensivas** sobre SQLite existente.
+ 
