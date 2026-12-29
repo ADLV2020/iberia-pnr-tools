@@ -1,3 +1,4 @@
+
 # PNRs-Tools Frontend ✈️
 
 Interfaz web en React 19 para gestionar PNRs de Iberia: generación automática NDC, registro manual, ABM, importación CSV e inyección de disrupciones.
@@ -108,3 +109,4 @@ proxy: {
 - Requiere el backend corriendo en `localhost:3000`.
 - Operaciones de disrupción requieren **VPN activa** hacia infraestructura Iberia.
 - React Compiler está habilitado vía Babel para optimización automática de re-renders..
+ 
