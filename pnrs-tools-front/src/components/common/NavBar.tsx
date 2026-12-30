@@ -49,6 +49,9 @@ export default function NavBar({ changeView, clearForm, currentView }: NavBarPro
         <button onClick={() => handleClick('disrupciones')} style={getButtonStyle(currentView === 'disrupciones')}>
           ⚡ Disrupción
         </button>
+        <button onClick={() => handleClick('general')} style={getButtonStyle(currentView === 'general')}>
+          🌐 General
+        </button>
       </div>
     </div>
   );
