@@ -10,14 +10,14 @@ interface RegistroViewProps {
   setPnr: (val: string) => void;
   setLastName: (val: string) => void;
   segments: Segment[];
-  onSegmentChange: (index: number, field: keyof Segment, value: any) => void;
+  onSegmentChange: (index: number, field: keyof Segment, value: unknown) => void;
   onAddSegment: (direction: 'GO' | 'RETURN') => void;
   // 👇 Reemplo onSubmit por dos funciones específicas
   onSubmitClear: () => void;   // Guarda y limpiar todo
   onSubmitKeep: () => void;    // Guarda y mantener (solo limpia PNR)
   isAmadeus: boolean;
   setIsAmadeus: (val: boolean) => void;
-  pnrInputRef: React.RefObject<HTMLInputElement>;
+  pnrInputRef: React.RefObject<HTMLInputElement> | null;
 }
 
 export default function RegistroView({

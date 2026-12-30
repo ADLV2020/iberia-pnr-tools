@@ -35,6 +35,8 @@ export default function HomeView({ setView }: HomeViewProps) {
     { id: 'importar', icon: '📂', title: 'Importar CSV', desc: 'Carga masiva de PNRs desde archivo CSV.', borderTop: '#0056b3' },
     { id: 'abm', icon: '⚙', title: 'Administrador PNR', desc: 'Modificación, persistencia SQLite y auditoría de estados operacionales.', borderTop: '#28a745' },
     { id: 'disrupciones', icon: '⚡', title: 'Disrupciones Host', desc: 'Simulación e inyección de mensajería SOAP/XML en caliente.', borderTop: '#dc3545' },
+    { id: 'general', icon: '🌐', title: 'Vista General', desc: 'Flujo unificado: Generar, Administrar y Disrupciones en una sola pantalla.', borderTop: '#ff6b00' },
+    { id: 'configuracion', icon: '⚙️', title: 'Configuración', desc: 'Ajustes de entorno, API y preferencias del usuario.', borderTop: '#6c757d' },
   ];
 
   return (

@@ -1,7 +1,7 @@
 // src/App.tsx
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { FlightType, Segment, PnrRecord, ModalState } from './types/index.ts';
+import { FlightType, PnrRecord, ModalState } from './types/index.ts';
 import { useSegments } from './hooks/useSegments.ts';
 import { fetchRecords, saveRecord, updateRecord } from './services/api.ts';
 import NavBar from './components/common/NavBar.tsx';
@@ -12,6 +12,7 @@ import RegistroView from './components/views/RegistroView.tsx';
 import AbmView from './components/views/AbmView.tsx';
 import DisruptionsView from './components/views/DisruptionsView.tsx';
 import GeneratorView from './components/views/GeneratorView.tsx';
+import GeneralView from './components/views/GeneralView.tsx';
 import ConfirmModal from './components/common/ConfirmModal.tsx';
 import ImportView from './components/views/ImportView';
 
@@ -56,7 +57,9 @@ function App() {
   }, [flightType]);
 
   useEffect(() => {
-    if (view !== 'home') loadRecords();
+    if (view !== 'home') {
+      loadRecords();
+    }
   }, [flightType, view, loadRecords]);
 
   const clearForm = () => {
@@ -122,7 +125,7 @@ function App() {
       }
     });
   };
-
+/*
   const handleSaveRecord = async () => {
     if (!pnr || !lastName) {
       openModal('Campos Vacíos', 'Complete PNR y apellido.');
@@ -158,7 +161,7 @@ function App() {
       openModal('Error', err.message);
     }
   };
-
+*/
   // Guardar y LIMPIAR todo el formulario
   const handleSaveRecordAndClear = async () => {
     if (!pnr || !lastName) {
@@ -191,8 +194,8 @@ function App() {
       openModal('Éxito', 'PNR guardado correctamente.');
       clearForm();        // Limpia absolutamente todo (incluye segmentos)
       await loadRecords(); // Recarga la lista
-    } catch (err: any) {
-      openModal('Error', err.message);
+    } catch (err: unknown) {
+      openModal('Error', (err as Error).message);
     }
   };
 
@@ -228,8 +231,8 @@ function App() {
       openModal('Éxito', 'PNR guardado correctamente.');
       setPnr('');          // Solo limpia el PNR
       await loadRecords(); // Recarga la lista (para ver el nuevo registro)
-    } catch (err: any) {
-      openModal('Error', err.message);
+    } catch (err: unknown) {
+      openModal('Error', (err as Error).message);
     }
   };
 
@@ -249,8 +252,8 @@ function App() {
       });
       openModal('Éxito', `Registro ${selectedRecordId} actualizado.`);
       loadRecords();
-    } catch (err: any) {
-      openModal('Error', err.message);
+    } catch (err: unknown) {
+      openModal('Error', (err as Error).message);
     }
   };
 
@@ -272,7 +275,7 @@ function App() {
       setView(newView);
     }
   };
-
+/*
   const handleViewChange = (newView: string) => {
     setView(newView);
     // if (newView === 'generarV1' || newView === 'generarV2') {
@@ -280,7 +283,7 @@ function App() {
       setFlightType('one-way'); // Fuerza el estado a Solo Ida internamente
     }
   };
-
+*/
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {view !== 'home' && <NavBar changeView={changeView} clearForm={clearForm} currentView={view} />}
@@ -289,9 +292,11 @@ function App() {
           <HomeView setView={changeView} />
         ) : (
           <>
-            {view !== 'generarV2' && (
+            {/* La vista "general" maneja su propio FlightTypeSelector internamente */}
+            {view !== 'generarV2' && view !== 'general' && (
               <FlightTypeSelector flightType={flightType} setFlightType={setFlightType} />
             )}
+            {view === 'general' && <GeneralView openModal={openModal} />}
             {view === 'registro' && (
               <RegistroView
                 flightType={flightType}
